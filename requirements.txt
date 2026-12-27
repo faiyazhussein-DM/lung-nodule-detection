@@ -1,0 +1,8 @@
+streamlit>=1.50
+tensorflow>=2.16
+numpy
+scipy
+pillow
+pydicom>=2.4
+pylibjpeg
+pylibjpeg-libjpeg

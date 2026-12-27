@@ -1,0 +1,23 @@
+{
+  "threshold": 0.09376438707113266,
+  "patch_size": 128,
+  "hu_center": -600,
+  "hu_width": 1500,
+  "source": "lidc",
+  "test_metrics": {
+    "n": 495,
+    "tp": 123,
+    "fp": 46,
+    "tn": 299,
+    "fn": 27,
+    "sensitivity": 0.82,
+    "specificity": 0.8666666666666667,
+    "precision": 0.727810650887574,
+    "f1": 0.7711598746081505,
+    "accuracy": 0.8525252525252526,
+    "roc_auc": 0.9026183574879227,
+    "pr_auc": 0.8227750711870686
+  },
+  "test_patients": 10,
+  "tensorflow": "2.22.1"
+}

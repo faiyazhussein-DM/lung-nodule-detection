@@ -1,0 +1,8 @@
+*.dcm
+*.csv
+*.xml
+*.npy
+results/
+models/backup_*
+__pycache__/
+.ipynb_checkpoints/

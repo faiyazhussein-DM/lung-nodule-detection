@@ -1,0 +1,69 @@
+LUNG CT NODULE DETECTION - CODE GUIDE
+=====================================
+
+1. THE PROJECT IN ONE PARAGRAPH (use this to explain it)
+   A CT scan is a stack of slices. We cut small squares (patches) from the
+   slices: some centred on a tumor, some on normal lung. A CNN learns to tell
+   them apart, using the public LIDC-IDRI data. We then check it on our own
+   Sample10Cases, which it did not see during training.
+
+2. FOLDERS
+   D:\Capstone Project\
+     SC\                      SC0001..SC0010, SCseeds.csv
+     LIDC-IDRI\               LIDC patient folders
+       LIDC-XML-only\         radiologist annotations
+       metadata               metadata.csv
+     Project\                 (this folder)
+       Lung_Cancer_Detection.ipynb   the main code
+       preprocessing.py              image preparation
+       app.py                        Streamlit demo
+       CODE_GUIDE.txt                this file
+       requirements.txt, .gitignore, README.md
+       models\                       model.keras, model_config.json
+       results\
+         figures\    confusion_matrix.png, sample10_detections.png
+         tables\     model_performance.csv, sample10_predictions.csv,
+                     sample10_case_summary.csv
+                     (patch_predictions.csv and training_history.csv
+                      appear only after training)
+         reports\    Project_Report.html
+
+3. THE TEN STEPS OF THE NOTEBOOK
+   Step 1  Settings    Data folders, which dataset to train on, retrain or not.
+   Step 2  Libraries   Imports and output folders.
+   Step 3  Reading     index_scans lists CT slices. load_sc reads SCseeds.csv.
+                       load_lidc reads the XML outlines and takes their centre.
+   Step 4  Patches     Tumor patches (1) and background patches (0).
+                       Patients are split 60/20/20.
+   Step 5  Model       The CNN and the scoring functions.
+   Step 6  Training    Trains, or loads the saved model.
+   Step 7  Testing     Scores on patients the model did not train on.
+   Step 8  Sample10    Predicts on your cases.
+   Step 9  Pictures    Draws the detections.
+   Step 10 Report      Builds the HTML report from this run's numbers.
+
+4. SETTINGS
+   TRAIN_SOURCE  "lidc", "sc" or "both"
+   RETRAIN       False = use the saved model. True = train again (the old
+                 model is kept as models\backup_<time>.keras).
+   Changing TRAIN_SOURCE has no effect unless RETRAIN = True.
+
+5. WORDS YOU MAY BE ASKED ABOUT
+   Hounsfield Units  the CT density scale (air -1000, water 0).
+   Lung window       the density range kept, so lung details are visible.
+   Patient split     all patches of one patient stay in one group, so the test
+                     is on people the model has never seen.
+   Convolution       a small filter that looks for a pattern in the image.
+   Threshold         score above which a patch is called tumor; chosen on the
+                     validation group.
+   Sensitivity       share of tumor patches found.
+   Specificity       share of background patches correctly rejected.
+   ROC AUC           0.5 = guessing, 1.0 = perfect.
+
+6. LIKELY QUESTIONS
+   Why train on LIDC?     Far more patients and marked nodules than our 10.
+   Does it detect cancer? No. It detects nodule-like regions. Confirming
+                          cancer needs a confirmed diagnosis for each case.
+   Why two checks on Sample10Cases?  Scoring at the mark tells whether it
+                          recognises the tumor. Searching the slice is harder
+                          and shows how many false alarms it raises.
