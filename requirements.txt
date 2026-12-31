@@ -1,6 +1,6 @@
 streamlit>=1.50
 tensorflow>=2.16
-numpy
+numpy<2.6
 scipy
 pillow
 pydicom>=2.4
