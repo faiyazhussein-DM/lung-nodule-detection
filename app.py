@@ -36,6 +36,9 @@ except Exception:
     st.error("Could not read this file as a DICOM image.")
     st.stop()
 
+if image.ndim != 2:
+    st.error("Please upload a single CT slice, not a SEG or colour file.")
+    st.stop()
 h, w = image.shape
 size = cfg["patch_size"]
 x = st.slider("X (column)", 0, w - 1, w // 2)
